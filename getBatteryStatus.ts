@@ -1,14 +1,22 @@
 
-function getBatteryStatus(percentage: number): string {
-  if (percentage < 0 || percentage > 100 || Number.isNaN(percentage)) {
-    throw new RangeError("Percentage must be between 0 and 100.");
-  }
 
-  if (percentage <= 20) return "Low";
-  if (percentage <= 50) return "Medium";
-  if (percentage <= 90) return "High";
-  return "Full";
+function getBatteryStatus(percentage: number): string {
+    if (percentage >= 0 && percentage <= 20) {
+        return "Low";
+    }
+    else if (percentage <= 50 && percentage >= 21) {
+        return "Medium";
+    }
+    else if (percentage <= 90 && percentage >= 51) {
+        return "High";
+    }
+    else if (percentage <= 100 && percentage >= 91) {
+        return "Full";
+    }
+
+    return "Invalid";
 }
+
 
 console.log(getBatteryStatus(10));
 console.log(getBatteryStatus(35));
